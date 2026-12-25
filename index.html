@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你好，世界 · GitHub Pages</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:system-ui,"Microsoft YaHei",sans-serif}
+main{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(23px,4.7vw,76px) 7%;background:linear-gradient(#101638 1%,#384283 42%,#ce8ba7 68%,#ffc197 76%)}
+header,footer,button{display:flex;align-items:center;justify-content:space-between}
+header{font-size:18px;font-weight:650;letter-spacing:-.5px}
+.brand{display:flex;align-items:center;gap:12px}
+button{border:1px solid #ffffff6b;border-radius:50%;background:#ffffff0c;color:inherit;cursor:pointer;padding:11px}
+button:hover,button:focus-visible{background:#ffffff2b;outline-offset:4px}
+section{margin:9vh 0 auto;z-index:1}
+h1{font-size:clamp(46px,8vw,132px);line-height:1.25;letter-spacing:-.045em;margin:0 0 18px;font-weight:750}
+p{font-size:clamp(16px,1.6vw,24px);margin:0;line-height:1.75;letter-spacing:.05em}
+footer{font:13px/1.6 ui-monospace,monospace;letter-spacing:.05em}
+footer span{display:flex;align-items:center;gap:12px}
+footer span:before{content:"";height:8px;width:8px;border-radius:50%;background:#85edcc;box-shadow:0 0 0 5px #85edcc20}
+.sky,.hills{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hills{top:auto;height:54%;color:#0c1432}
+.orb{position:absolute;top:31%;right:17%;width:min(18vw,30vh);aspect-ratio:1;border-radius:50%;background:#ffedce;box-shadow:0 0 90px 24px #ffe2b633;z-index:-1}
+.day{background:linear-gradient(#2168a3,#74c6db 53%,#ffddae 76%)}
+.day .sky,.day .sun,main:not(.day) .moon{display:none}
+.day .hills{color:#11394e}
+.day .orb{background:#fff5c1;box-shadow:0 0 110px 45px #fff1c044}
+@media(max-width:700px){
+  header{font-size:16px}section{margin-top:12vh}
+  .orb{width:27vw;right:12%;top:46%}.hills{height:41%}footer{font-size:12px}
+}
+@media(max-height:520px){section{margin:5vh 0 9vh}h1{font-size:10vh;margin-bottom:4px}main{padding-block:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M3 26V6l13-3 13 3v20l-13-3-13 3ZM16 3v20" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    GitHub Pages
+  </div>
+  <button type="button" aria-label="切换到白天" title="切换到白天">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></g>
+      <path class="moon" d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.2 9.2 0 1 0 11.3 11.3Z"/>
+    </svg>
+  </button>
+</header>
+<section>
+  <h1>你好，世界。</h1>
+  <p>欢迎来到我的静态网页。</p>
+</section>
+<svg class="sky" aria-hidden="true">
+  <defs><pattern id="stars" width="327" height="257" patternUnits="userSpaceOnUse">
+    <g fill="white"><circle cx="46" cy="186" r=".9"/><circle cx="205" cy="33" r="1.2"/><circle cx="310" cy="131" r=".8"/><circle cx="110" cy="60" r=".7"/><circle cx="250" cy="226" r=".6"/><path d="m150 144 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g>
+  </pattern></defs>
+  <rect width="100%" height="60%" fill="url(#stars)" opacity=".65"/>
+</svg>
+<div class="orb" aria-hidden="true"></div>
+<svg class="hills" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+  <path opacity=".27" d="M0 300 138 215 254 252 477 156 582 206 660 176 769 221 896 144 1017 181 1214 82 1291 117 1440 28V520H0Z"/>
+  <path opacity=".49" d="M0 164 156 220 306 186 550 291 704 241 800 273 934 224 1015 237 1210 138 1327 187 1440 149V520H0Z"/>
+  <path opacity=".7" d="M0 226 132 261 254 249 430 321 565 298 695 335 856 300 985 327 1200 252 1297 256 1440 203V520H0Z"/>
+  <path d="M0 302 159 326 212 314 380 368 488 350 704 411 935 366 1087 377 1293 306 1440 287V520H0Z"/>
+</svg>
+<footer><span id="status">本地预览</span>HTML / CSS / JS</footer>
+</main>
+<script>
+const main = document.querySelector("main");
+const toggle = document.querySelector("button");
+toggle.addEventListener("click", () => {
+  const day = main.classList.toggle("day");
+  toggle.title = day ? "切换到夜晚" : "切换到白天";
+  toggle.setAttribute("aria-label", toggle.title);
+});
+if (location.hostname.endsWith(".github.io")) {
+  document.querySelector("#status").textContent = "已发布到 GitHub Pages";
+}
+</script>
+</body>
+</html>
